@@ -47,7 +47,7 @@ const ChatContainer = () => {
     }
   }, [messages])
   return selectedUser ? (
-    <div className='h-full overflow-scroll relative backdrop-blur-lg'>
+    <div className='h-full min-h-0 overflow-hidden relative backdrop-blur-lg flex flex-col'>
       {/* header */}
       <div className='flex items-center gap-3 py-3 mx-4 border-b
       border-stone-500'>
@@ -66,8 +66,10 @@ const ChatContainer = () => {
         {messages.map((msg, index) => (
           <div key={index} className={`flex items-end gap-2 justify-end 
   ${msg.senderId !== authUser._id && 'flex-row-reverse'}`}>
+
             {msg.image ? (
-              <img src={msg.image} alt='' />)
+              <img src={msg.image} alt='chat Image' className="max-w-[160px] max-h-[160px] w-auto h-auto 
+    object-cover rounded-lg mb-8 cursor-pointer" />)
               : (<p className={`p-2 max-w-[200px] md:text-sm font-light
         rounded-lg mb-8 brea-all bg-violet-500/30 text-white
         ${msg.senderId === authUser._id ? 'rounded-br-none' : 'rounded-bl-none'}`}>{msg.text}</p>)
